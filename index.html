@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quatro — Jogo de Tabuleiro</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app" class="app">
+    <h1>Quatro</h1>
+    <div class="toolbar">
+      <p id="status">Carregando...</p>
+      <div>
+        <label><input type="checkbox" id="mode-toggle" /> Modo vs Bot</label>
+        <button type="button" id="reset-btn">Reiniciar</button>
+      </div>
+    </div>
+    <section aria-label="Tabuleiro">
+      <div id="board" class="board"></div>
+    </section>
+    <section aria-label="Peças disponíveis">
+      <h2>Peças disponíveis</h2>
+      <div id="pool" class="pool"></div>
+    </section>
+  </main>
+  <script type="module">
+    import { initUI } from "./src/ui.js";
+    initUI(document.getElementById("app"));
+  </script>
+</body>
+</html>
