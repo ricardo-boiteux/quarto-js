@@ -4,11 +4,28 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quatro — Jogo de Tabuleiro</title>
+  <script>
+    // Inline para definir o tema antes da primeira pintura (chave usada em src/theme.js).
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("quatro-theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main id="app" class="app">
-    <h1>Quatro</h1>
+    <header class="header">
+      <h1>Quatro</h1>
+      <label class="theme-switch">
+        Modo escuro
+        <input type="checkbox" role="switch" id="theme-toggle" autocomplete="off" />
+      </label>
+    </header>
     <div class="toolbar">
       <p id="status">Carregando...</p>
       <div>
@@ -26,6 +43,8 @@
   </main>
   <script type="module">
     import { initUI } from "./src/ui.js";
+    import { initTheme } from "./src/theme.js";
+    initTheme(document.getElementById("theme-toggle"));
     initUI(document.getElementById("app"));
   </script>
 </body>
