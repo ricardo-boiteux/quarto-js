@@ -1,5 +1,5 @@
 import { createInitialState, getUsedPieceIds, placePiece, selectPiece } from "./game.js";
-import { chooseCellForPiece, choosePieceForOpponent } from "./ai.js";
+import { playBotTurn } from "./ai.js";
 
 function formatPiece(piece) {
   return `${piece.color[0]}${piece.height[0]}${piece.shape[0]}${piece.top[0]}`;
@@ -16,21 +16,9 @@ export function initUI(root) {
   const modeToggle = root.querySelector("#mode-toggle");
 
   function maybeRunBot() {
-    if (!vsBot || state.phase === "over") return;
-
-    if (state.phase === "pick" && state.currentPlayer === 2) {
-      const pieceId = choosePieceForOpponent(state);
-      if (pieceId !== null) {
-        state = selectPiece(state, pieceId);
-        render();
-      }
-    } else if (state.phase === "place" && state.currentPlayer === 1) {
-      const idx = chooseCellForPiece(state, state.selectedPieceId);
-      if (idx !== null) {
-        state = placePiece(state, idx);
-        render();
-      }
-    }
+    if (!vsBot) return;
+    state = playBotTurn(state);
+    render();
   }
 
   function render() {
