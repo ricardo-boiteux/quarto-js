@@ -1,9 +1,6 @@
 import { createInitialState, getUsedPieceIds, placePiece, selectPiece } from "./game.js";
 import { playBotTurn } from "./ai.js";
-
-function formatPiece(piece) {
-  return `${piece.color[0]}${piece.height[0]}${piece.shape[0]}${piece.top[0]}`;
-}
+import { pieceSvg } from "./pieces.js";
 
 function describePiece(piece) {
   return `${piece.color}, ${piece.height}, ${piece.shape}, ${piece.top}`;
@@ -73,10 +70,8 @@ export function initUI(root) {
       btn.disabled = state.phase !== "place" || pieceId !== null;
       if (pieceId !== null) {
         const piece = byId.get(pieceId);
-        btn.textContent = formatPiece(piece);
+        btn.innerHTML = pieceSvg(piece);
         btn.title = describePiece(piece);
-      } else {
-        btn.textContent = "·";
       }
       btn.setAttribute("aria-label", `${describeCell(idx)}: ${btn.title || "vazia"}`);
       btn.addEventListener("click", () => play(placePiece(state, idx)));
@@ -87,10 +82,11 @@ export function initUI(root) {
     state.pieces.forEach((piece) => {
       const btn = document.createElement("button");
       btn.className = "piece";
-      btn.textContent = formatPiece(piece);
+      btn.innerHTML = pieceSvg(piece);
       btn.title = describePiece(piece);
       btn.setAttribute("aria-label", btn.title);
       btn.disabled = state.phase !== "pick" || used.has(piece.id);
+      btn.classList.toggle("used", used.has(piece.id));
       const selected = state.selectedPieceId === piece.id;
       btn.classList.toggle("selected", selected);
       btn.setAttribute("aria-pressed", String(selected));
