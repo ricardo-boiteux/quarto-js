@@ -97,6 +97,19 @@ body {
   }
 }
 
+@media (forced-colors: active) {
+  .theme-switch input {
+    appearance: auto;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
+  .theme-switch input::before {
+    content: none;
+  }
+}
+
 .toolbar {
   display: flex;
   justify-content: space-between;
