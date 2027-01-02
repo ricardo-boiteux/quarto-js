@@ -7,6 +7,11 @@
   --border: #d4d0c8;
   --track: #7d786e;
   --shadow: rgba(0, 0, 0, 0.06);
+  --board: #4a1d1b;
+  --board-edge: #a4532f;
+  --cell: #541f1d;
+  --cell-line: #c9764a;
+  --cell-active: #f0b287;
   color-scheme: light;
 }
 
@@ -19,6 +24,11 @@
   --border: #4d4840;
   --track: #8f897d;
   --shadow: rgba(0, 0, 0, 0.4);
+  --board: #3d1715;
+  --board-edge: #b8633c;
+  --cell: #4a1b19;
+  --cell-line: #c9764a;
+  --cell-active: #f6c29c;
   color-scheme: dark;
 }
 
@@ -120,14 +130,20 @@ body {
 
 .board {
   display: grid;
-  grid-template-columns: repeat(4, 76px);
-  gap: 8px;
-  margin: 1rem 0;
+  grid-template-columns: repeat(4, minmax(0, 92px));
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto;
+  padding: 16px;
+  border: 3px solid var(--board-edge);
+  border-radius: 14px;
+  background: var(--board);
 }
 
 .pool {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
   margin: 1rem 0;
 }
@@ -147,6 +163,82 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.selected {
+/* Tabuleiro e peças seguem a edição clássica em madeira; o contorno garante o contraste nos dois temas */
+.cell {
+  width: 92px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 2px solid var(--cell-line);
+  border-radius: 50%;
+  background: var(--cell);
+}
+
+.cell:disabled {
+  opacity: 1;
+}
+
+.cell:enabled {
+  border-color: var(--cell-active);
+}
+
+.cell:enabled:hover {
+  background: var(--board-edge);
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--cell-active);
+  outline-offset: 2px;
+}
+
+.piece {
+  height: 92px;
+  padding: 6px 2px;
+}
+
+.piece.used {
+  opacity: 0.2;
+}
+
+.piece.selected {
+  opacity: 1;
   outline: 3px solid var(--accent);
+}
+
+.piece-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: var(--piece-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.piece-light {
+  --piece-top: #f4cd88;
+  --piece-side: #e6b163;
+  --piece-shade: #cb9044;
+  --piece-hole: #7a4a1e;
+  --piece-line: #4a2810;
+}
+
+.piece-dark {
+  --piece-top: #75423f;
+  --piece-side: #532a2b;
+  --piece-shade: #3a1b1d;
+  --piece-hole: #1c0a0b;
+  --piece-line: #e3ab92;
+}
+
+.piece-top { fill: var(--piece-top); }
+.piece-side { fill: var(--piece-side); }
+.piece-shade { fill: var(--piece-shade); stroke: none; }
+.piece-hole { fill: var(--piece-hole); }
+.piece-groove { fill: none; }
+
+@media (max-width: 480px) {
+  .app { margin: 0; padding: 1rem; border-radius: 0; }
+  .board { gap: 6px; padding: 10px; }
+  .pool { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
