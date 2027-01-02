@@ -52,6 +52,8 @@ export function selectPiece(state, pieceId) {
   return {
     ...state,
     selectedPieceId: pieceId,
+    // Quem posiciona a peça é o oponente de quem a escolheu
+    currentPlayer: state.currentPlayer === 1 ? 2 : 1,
     phase: "place",
   };
 }
@@ -88,7 +90,6 @@ export function placePiece(state, cellIndex) {
     ...state,
     board,
     selectedPieceId: null,
-    currentPlayer: state.currentPlayer === 1 ? 2 : 1,
     phase: "pick",
   };
 }

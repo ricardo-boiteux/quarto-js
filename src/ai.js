@@ -1,4 +1,20 @@
-import { checkWin, getUsedPieceIds } from "./game.js";
+import { checkWin, getUsedPieceIds, placePiece, selectPiece } from "./game.js";
+
+export const BOT_PLAYER = 2;
+
+// Joga o turno inteiro do bot: posiciona a peça recebida e escolhe a próxima para o oponente
+export function playBotTurn(state) {
+  if (state.currentPlayer !== BOT_PLAYER) return state;
+
+  let next = state;
+  if (next.phase === "place") {
+    next = placePiece(next, chooseCellForPiece(next, next.selectedPieceId));
+  }
+  if (next.phase === "pick") {
+    next = selectPiece(next, choosePieceForOpponent(next));
+  }
+  return next;
+}
 
 export function choosePieceForOpponent(state) {
   const used = getUsedPieceIds(state.board);
