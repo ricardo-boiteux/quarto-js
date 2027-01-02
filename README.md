@@ -6,3 +6,12 @@ Projeto de tabuleiro **Quatro** em HTML, CSS e JavaScript puro (ES Modules), com
 
 ```bash
 npx --yes serve .
+```
+
+Depois, abra http://localhost:3000.
+
+## Testes
+
+```bash
+npm test
+```
