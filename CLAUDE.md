@@ -19,7 +19,7 @@ O CI (`.github/workflows/test.yml`) roda `npm test` no Node 22.
 
 - `src/game.js`: regras puras, sem DOM. `selectPiece` e `placePiece` recebem o estado e devolvem um novo; uma jogada inválida devolve **o mesmo objeto de estado**, sem lançar erro. As fases são `pick` → `place` → `pick`… até `over`.
 - `src/ai.js`: bot, também sem DOM. `playBotTurn` joga o turno inteiro (posiciona e escolhe a próxima peça). As escolhas simulam jogadas com `checkWin` e só olham uma jogada à frente, com sorteio entre as opções restantes.
-- `src/ui.js`: único dono do estado mutável. Cada clique troca `state`, chama `render()` (que recria tabuleiro e peças do zero) e depois `maybeRunBot()`, que no modo vs Bot delega a `playBotTurn`.
+- `src/ui.js`: único dono do estado mutável. Cada jogada passa por `play()`: troca `state`, roda `playBotTurn` no modo vs Bot, chama `render()` (que recria tabuleiro e peças do zero) e devolve o foco a um controle da próxima jogada.
 - `src/theme.js`: interruptor do modo escuro, independente do jogo.
 
 **Peças:** o `id` (0–15) codifica os quatro atributos em bits (cor, altura, forma, topo). O tabuleiro é um array de 16 posições com ids de peças ou `null`; como o id 0 é válido, compare com `null` em vez de testar se o valor é falsy.
@@ -30,7 +30,7 @@ O CI (`.github/workflows/test.yml`) roda `npm test` no Node 22.
 
 ## Testes
 
-Os testes rodam sem DOM. `initTheme` recebe `root` e `storage` por parâmetro para permitir objetos falsos; `src/ui.js` e o CSS não têm cobertura.
+Os testes rodam sem DOM. `initTheme` recebe `root` e `storage` por parâmetro para permitir objetos falsos; `tests/ui.test.js` usa um DOM falso mínimo, e o CSS não tem cobertura.
 
 ## Convenções
 
